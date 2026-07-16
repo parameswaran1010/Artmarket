@@ -53,15 +53,32 @@ async def get_my_orders(
                 for img in item.artwork.images:
                     if img.is_confirmed:
                         images.append({
+                            "id": img.id,
+                            "storage_path": img.storage_path,
                             "signed_url": _generate_signed_url(img.storage_path),
-                            "is_primary": img.is_primary
+                            "is_primary": img.is_primary,
+                            "display_order": img.display_order,
+                            "width": getattr(img, "width", None),
+                            "height": getattr(img, "height", None),
                         })
                 item_data["artwork"] = {
-                    "id": str(item.artwork.id),
+                    "id": item.artwork.id,
+                    "artist_id": item.artwork.artist_id,
+                    "category_id": getattr(item.artwork, "category_id", None),
                     "title": item.artwork.title,
+                    "description": getattr(item.artwork, "description", None),
                     "medium": item.artwork.medium,
+                    "style": getattr(item.artwork, "style", None),
                     "dimensions": item.artwork.dimensions,
-                    "images": images
+                    "price": getattr(item.artwork, "price", None),
+                    "status": item.artwork.status,
+                    "view_count": item.artwork.view_count,
+                    "images": images,
+                    "tags": [],
+                    "is_favorited": False,
+                    "buyer": None,
+                    "created_at": item.artwork.created_at,
+                    "updated_at": item.artwork.updated_at,
                 }
             o_dict["items"].append(item_data)
         orders_data.append(o_dict)
@@ -151,15 +168,32 @@ async def get_artist_sales(
                 for img in item.artwork.images:
                     if img.is_confirmed:
                         images.append({
+                            "id": img.id,
+                            "storage_path": img.storage_path,
                             "signed_url": _generate_signed_url(img.storage_path),
-                            "is_primary": img.is_primary
+                            "is_primary": img.is_primary,
+                            "display_order": img.display_order,
+                            "width": getattr(img, "width", None),
+                            "height": getattr(img, "height", None),
                         })
                 item_data["artwork"] = {
-                    "id": str(item.artwork.id),
+                    "id": item.artwork.id,
+                    "artist_id": item.artwork.artist_id,
+                    "category_id": getattr(item.artwork, "category_id", None),
                     "title": item.artwork.title,
+                    "description": getattr(item.artwork, "description", None),
                     "medium": item.artwork.medium,
+                    "style": getattr(item.artwork, "style", None),
                     "dimensions": item.artwork.dimensions,
-                    "images": images
+                    "price": getattr(item.artwork, "price", None),
+                    "status": item.artwork.status,
+                    "view_count": item.artwork.view_count,
+                    "images": images,
+                    "tags": [],
+                    "is_favorited": False,
+                    "buyer": None,
+                    "created_at": item.artwork.created_at,
+                    "updated_at": item.artwork.updated_at,
                 }
             o_dict["items"].append(item_data)
         orders_data.append(o_dict)

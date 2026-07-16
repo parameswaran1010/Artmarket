@@ -358,7 +358,7 @@ export default function ArtworkDetailPage() {
                   <button
                     disabled={!canManage}
                     onClick={() => router.push(`/artist/artworks/${params.id}/edit`)}
-                    className="flex-1 py-4 bg-canvas-50 text-ink font-bold rounded-2xl transition-all hover:bg-slate-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="flex-1 py-4 bg-canvas-50 text-ink-inverse font-bold rounded-2xl transition-all hover:bg-slate-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     <Edit3 className="w-4 h-4" />
                     Edit Details
