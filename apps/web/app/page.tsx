@@ -47,7 +47,7 @@ export default function HomePage() {
                 AI-Powered Art Discovery
               </motion.div>
               
-              <motion.h1 variants={fadeIn} className="text-6xl lg:text-7xl xl:text-8xl font-bold leading-[1.1] mb-8 text-ink">
+              <motion.h1 variants={fadeIn} className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[1.1] mb-8 text-ink">
                 <span className="bg-gradient-to-r from-gold-400 to-copper bg-clip-text text-transparent">Discover</span> the <br />Future of Art.
               </motion.h1>
 
@@ -67,11 +67,11 @@ export default function HomePage() {
                 )}
               </motion.div>
 
-              <motion.div variants={fadeIn} className="mt-20 flex gap-12 border-t border-border pt-12">
+              <motion.div variants={fadeIn} className="mt-20 flex flex-wrap gap-8 sm:gap-12 border-t border-border pt-12">
                 {[
                   { label: 'Artists', value: '10K+' },
                   { label: 'Artworks', value: '50K+' },
-                  { label: 'Volume', value: '$2.4M' },
+                  { label: 'Volume', value: '£2.4M' },
                 ].map((stat, i) => (
                   <div key={i}>
                     <div className="font-display text-4xl font-bold text-ink">{stat.value}</div>
@@ -102,7 +102,6 @@ export default function HomePage() {
                   </div>
                 </div>
               </div>
-              
 
             </motion.div>
           </div>
@@ -194,7 +193,7 @@ export default function HomePage() {
                     <h3 className="font-display text-xl font-semibold text-ink group-hover:text-gold-400 transition-colors cursor-pointer">
                       {item === 1 ? 'Ethereal Currents' : 'Regal Synthesis'}
                     </h3>
-                    <div className="text-lg font-mono font-semibold text-emerald">${((0.5 * item + 0.2)*2000).toLocaleString()}</div>
+                    <div className="text-lg font-mono font-semibold text-emerald">£{((0.5 * item + 0.2)*2000).toLocaleString()}</div>
                   </div>
                   <div className="flex items-center gap-2 text-ink-secondary font-bold text-xs uppercase tracking-widest">
                     <span className="w-1.5 h-1.5 bg-gold-500 rounded-full"></span>

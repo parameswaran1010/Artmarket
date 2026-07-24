@@ -68,7 +68,7 @@ export default function ArtworkDetailPage() {
     try {
       const { data: { session } } = await supabase.auth.getSession()
       if (!session) {
-        router.push('/login')
+        router.push(`/login?redirect=/artworks/${params.id}`)
         return
       }
 
@@ -249,7 +249,7 @@ export default function ArtworkDetailPage() {
       <main className="container mx-auto px-6 pt-28 pb-24">
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           {/* Gallery Section */}
-          <div className="space-y-4 sticky top-24">
+          <div className="space-y-4 lg:sticky lg:top-24">
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -304,7 +304,7 @@ export default function ArtworkDetailPage() {
             </div>
 
             <div>
-              <h1 className="font-display text-6xl font-bold text-ink leading-none tracking-tight mb-6">
+              <h1 className="font-display text-4xl sm:text-6xl font-bold text-ink leading-none tracking-tight mb-6">
                 {artwork.title}
               </h1>
               <div className="flex items-center gap-6">
@@ -356,14 +356,14 @@ export default function ArtworkDetailPage() {
             {artwork.status !== 'sold' && (
               <div className="space-y-8">
                 <ArtworkRecommendationRail
-                  title="You might also like"
-                  artworkId={artwork.id}
-                  endpoint="similar"
-                />
-                <ArtworkRecommendationRail
-                  title="At this price"
+                  title="Similar price"
                   artworkId={artwork.id}
                   endpoint="similar-price"
+                />
+                <ArtworkRecommendationRail
+                  title="AI picks for you"
+                  artworkId={artwork.id}
+                  endpoint="similar-ai"
                 />
               </div>
             )}
@@ -418,7 +418,14 @@ export default function ArtworkDetailPage() {
                   </button>
                   <button
                     disabled={artwork.status !== 'published' || artwork.price === null}
-                    onClick={() => router.push(`/purchase?artworkId=${artwork.id}`)}
+                    onClick={async () => {
+                      const { data: { session } } = await supabase.auth.getSession()
+                      if (!session) {
+                        router.push(`/login?redirect=/purchase?artworkId=${artwork.id}`)
+                        return
+                      }
+                      router.push(`/purchase?artworkId=${artwork.id}`)
+                    }}
                     className="flex-1 py-4 bg-gradient-to-r from-gold-600 to-copper hover:from-gold-500 hover:to-copper text-ink font-bold rounded-2xl shadow-xl shadow-gold-sm transition-all flex items-center justify-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Buy Now

@@ -22,7 +22,7 @@ interface SimilarArtwork {
 interface Props {
   title: string
   artworkId: string
-  endpoint: 'similar' | 'similar-price'
+  endpoint: 'similar' | 'similar-price' | 'similar-ai'
 }
 
 export default function ArtworkRecommendationRail({ title, artworkId, endpoint }: Props) {
